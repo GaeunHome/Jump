@@ -5,7 +5,7 @@
 int main() {
     int x, y, l;
     scanf("%d%d%d", &x, &y, &l);
-    int m = x, f;
+    int m = x, f = x + l; // f：最近一次跳到的位置，先給不等於 x 的初值，迴圈才會開始
     bool flag=true; //方向
     printf("%d\n", m);
     while(f!=x) {

@@ -52,8 +52,8 @@
 
 ## 解題思路
 
-1. 先從起點 x 開始，蚱蜢每次跳躍的距離為 L，當蚱蜢的跳躍位置仍然小於或等於 y 時，蚱蜢繼續跳躍並打印每次跳躍的位置。
-2. 當蚱蜢跳過了 y，它將開始反向跳回到 x，並且每次跳躍的距離仍然是 L，直到回到 x 停止。
+1. 先從起點 x 開始，蚱蜢每次跳躍的距離為 L，當蚱蜢的跳躍位置仍然小於或等於 y 時，蚱蜢繼續跳躍並印出每次跳躍的位置。
+2. 當下一跳會超過 y 時，蚱蜢開始反向跳回 x，並且每次跳躍的距離仍然是 L，直到回到 x 停止。
 
 ## 程式碼範例
 
@@ -73,7 +73,7 @@ int main() {
     }
 
     // 蚱蜢跳回 x
-    position -= L; // 退回到超過 y 的上一個位置
+    position -= 2 * L; // 退回到最後一個沒超過 y 的位置，再往回一格（避免重複印出折返點）
     while (position >= x) {
         printf("%d\n", position);
         position -= L;
@@ -87,7 +87,8 @@ int main() {
 
 ```
 Jump/
-├── jump.c          # 主程式
+├── src/
+│   └── jump.c          # 主程式
 ├── .gitignore
 └── README.md
 ```
@@ -95,6 +96,7 @@ Jump/
 ## 編譯與執行
 
 ```bash
-gcc -o jump jump.c
-./jump
+mkdir -p build
+gcc -o build/jump src/jump.c
+./build/jump
 ```
